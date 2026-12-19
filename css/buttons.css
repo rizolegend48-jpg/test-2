@@ -1,0 +1,274 @@
+/* ==========================================================
+   RIZO-MD  |  Clean button system  (v1)
+   Sab buttons ek jaisa: Primary / Secondary / Icon / Tab / Danger / Link
+   Yeh file sab se aakhir mein load hoti hai, isliye purane styles
+   ko override karti hai. Rang badalne ho to sirf neeche ke --bt-* badlo.
+   ========================================================== */
+
+html[data-theme]{
+  --bt-font:'Fredoka','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --rf-body:'Nunito','Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bt-ease:cubic-bezier(.2,.8,.2,1);
+  /* primary (orange) */
+  --bt-p:linear-gradient(180deg,#ff8a4a 0%,#f56a2c 55%,#e4501a 100%);
+  --bt-p-ink:#ffffff;
+  --bt-p-sh:0 10px 22px -10px rgba(255,107,53,.85),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(150,40,5,.3);
+  --bt-p-sh-h:0 14px 28px -10px rgba(255,107,53,.95),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(150,50,10,.28);
+  /* secondary / glass */
+  --bt-ink:#eef3fa;
+  --bt-dim:#aab8cc;
+  --bt-surf:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  --bt-surf-h:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
+  --bt-bd:rgba(255,255,255,.16);
+  --bt-bd-h:rgba(255,255,255,.36);
+  --bt-sh:0 6px 16px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);
+  --bt-ring:rgba(255,149,71,.55);
+  --bt-red:#ff6b7f;
+}
+html[data-theme="light"]{
+  --bt-p-ink:#ffffff;
+  --bt-ink:#14202f;
+  --bt-dim:#53647c;
+  --bt-surf:linear-gradient(180deg,#ffffff,#eef3fa);
+  --bt-surf-h:linear-gradient(180deg,#ffffff,#e4ecf7);
+  --bt-bd:rgba(30,55,95,.18);
+  --bt-bd-h:rgba(30,55,95,.42);
+  --bt-sh:0 6px 14px -10px rgba(40,60,100,.55),inset 0 1px 0 #fff;
+  --bt-ring:rgba(232,90,36,.5);
+  --bt-red:#d6304a;
+}
+
+/* ---------- shared base ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go,.bs-save,.copy,.up-btn,#bsAll,#bsNone,.modal-card button,.pill,.ld-btn,.tool,.ld-mu,#mfBtn,.mode-tab,.op-btn,.g-tab,.bs-m,.mp-b,.g-eye,#pwaBtn){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:transform .18s var(--bt-ease),box-shadow .22s,background .22s,border-color .22s,color .2s,filter .2s!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go,.bs-save,.copy,.up-btn,#bsAll,#bsNone,.modal-card button,.pill,.ld-btn,.tool,.ld-mu,#mfBtn,.mode-tab,.op-btn,.g-tab,.bs-m,.mp-b,.g-eye,.pf-lnk,#pwaBtn):focus-visible{
+  outline:2px solid var(--bt-ring)!important;outline-offset:3px!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go,.bs-save,.copy,.up-btn,#bsAll,#bsNone,.modal-card button,.pill,.ld-btn,.mode-tab,.op-btn,.g-tab):disabled{
+  opacity:.55!important;cursor:not-allowed!important;filter:saturate(.6)!important;transform:none!important;
+}
+
+/* ---------- 1) PRIMARY ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go:not(.pf-out):not(.pf-ghost),.bs-save,.modal-card button,.ld-btn,#pwaBtn){
+  position:relative!important;overflow:hidden;
+  align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 22px!important;
+  border:0!important;border-radius:14px!important;clip-path:none!important;
+  background:var(--bt-p)!important;color:var(--bt-p-ink)!important;-webkit-text-fill-color:var(--bt-p-ink);
+  font:600 15px/1.2 var(--bt-font)!important;letter-spacing:.2px!important;text-transform:none!important;text-indent:0!important;
+  text-shadow:none!important;
+  box-shadow:var(--bt-p-sh)!important;filter:none!important;animation:none!important;
+  cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go:not(.pf-out):not(.pf-ghost),.bs-save){display:flex!important;width:100%}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body #bsLinkCopy{width:auto!important;padding:0 20px!important;margin:0!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .btn{margin-bottom:15px!important;min-height:58px;font-size:16px!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .modal-card button{display:inline-flex;min-width:140px}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .ld-btn{display:inline-flex;min-height:50px;padding:0 44px!important;border-radius:999px!important;font-size:16px!important;letter-spacing:.6px!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body #pwaBtn{min-height:44px;padding:0 18px!important;border-radius:999px!important;font-size:13.5px!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.ld-btn):is(:before,:after){display:none!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go:not(.pf-out):not(.pf-ghost),.bs-save,.modal-card button,.ld-btn,#pwaBtn):hover{
+  background:var(--bt-p)!important;filter:brightness(1.06)!important;transform:translateY(-1px);box-shadow:var(--bt-p-sh-h)!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go:not(.pf-out):not(.pf-ghost),.bs-save,.modal-card button,.ld-btn,#pwaBtn):active{
+  transform:translateY(1px) scale(.985);filter:brightness(.97)!important;
+  box-shadow:0 4px 10px -6px rgba(255,107,53,.8),inset 0 2px 4px rgba(150,50,10,.3)!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.bs-save,.g-go) svg{
+  width:20px;height:20px;flex:0 0 auto;stroke:currentColor!important;filter:none!important;position:relative;z-index:1;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .btn .arrow{margin-left:2px!important;opacity:.8;stroke:currentColor!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .btn span{position:relative;z-index:1}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .btn .spin{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .btn.loading{cursor:progress;filter:saturate(.8)!important}
+
+/* ---------- 2) SECONDARY (glass) ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.copy,.up-btn,#bsAll,#bsNone,.pill,.g-go.pf-ghost){
+  min-height:48px;padding:0 18px!important;
+  border:1px solid var(--bt-bd)!important;border-radius:14px!important;clip-path:none!important;
+  background:var(--bt-surf)!important;color:var(--bt-ink)!important;-webkit-text-fill-color:var(--bt-ink);
+  font:600 14px/1.2 var(--bt-font)!important;letter-spacing:.1px!important;text-transform:none!important;
+  text-shadow:none!important;box-shadow:var(--bt-sh)!important;cursor:pointer;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.copy,.up-btn,#bsAll,#bsNone,.pill,.g-go.pf-ghost){align-items:center;justify-content:center;gap:9px}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.copy.show,.pill,.up-btn,#bsAll,#bsNone){display:inline-flex}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.copy,.up-btn,#bsAll,#bsNone,.pill,.g-go.pf-ghost):hover{
+  background:var(--bt-surf-h)!important;border-color:var(--bt-bd-h)!important;transform:translateY(-1px);
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.copy,.up-btn,#bsAll,#bsNone,.pill,.g-go.pf-ghost):active{
+  transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 5px rgba(0,0,0,.25)!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .copy{flex:1}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .copy.done{color:var(--green)!important;-webkit-text-fill-color:var(--green);border-color:var(--green)!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .up-btn{border-style:dashed!important;font-size:13px!important;min-height:44px}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(#bsAll,#bsNone){min-height:38px;padding:0 14px!important;border-radius:999px!important;font-size:12.5px!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .g-go.pf-ghost{display:flex;width:100%}
+/* social links: halka brand rang sirf hover par */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .pill.iron-pill:hover{border-color:#25d366!important;box-shadow:0 10px 22px -12px rgba(37,211,102,.7),var(--bt-sh)!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .pill.yt-pill:hover{border-color:#ff4d4d!important;box-shadow:0 10px 22px -12px rgba(255,60,60,.7),var(--bt-sh)!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .pill :is(span,b){color:inherit!important;-webkit-text-fill-color:currentColor!important}
+
+/* ---------- 3) DANGER (logout etc.) ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .g-go.pf-out{
+  display:flex;width:100%;align-items:center;justify-content:center;
+  min-height:48px;padding:0 18px!important;border-radius:14px!important;
+  background:transparent!important;color:var(--bt-red)!important;-webkit-text-fill-color:var(--bt-red);
+  border:1.5px solid color-mix(in srgb,var(--bt-red) 55%,transparent)!important;
+  font:600 14px/1.2 var(--bt-font)!important;letter-spacing:.2px!important;text-transform:none!important;
+  box-shadow:none!important;text-shadow:none!important;animation:none!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .g-go.pf-out:hover{background:color-mix(in srgb,var(--bt-red) 12%,transparent)!important;border-color:var(--bt-red)!important;transform:translateY(-1px)}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .g-go.pf-out:active{transform:scale(.985)}
+
+/* ---------- 4) ICON buttons ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.tool,.ld-mu,#mfBtn){
+  border:1px solid var(--bt-bd)!important;border-radius:50%!important;
+  background:var(--bt-surf)!important;color:var(--bt-ink)!important;
+  box-shadow:var(--bt-sh)!important;cursor:pointer;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .tool{width:44px;height:44px;display:grid;place-items:center;padding:0!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.tool,.ld-mu,#mfBtn) svg{stroke:currentColor!important;filter:none!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.tool,.ld-mu,#mfBtn):hover{background:var(--bt-surf-h)!important;border-color:var(--bt-bd-h)!important;transform:translateY(-1px)}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.tool,.ld-mu,#mfBtn):active{transform:scale(.92)}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.ld-mu,#mfBtn):not(.off){color:#ff9547!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .g-eye{border-radius:50%!important;color:var(--bt-dim)!important;background:transparent!important;opacity:.85!important;border:0!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .g-eye:hover{background:rgba(127,140,170,.18)!important;opacity:1!important}
+
+/* ---------- 5) TABS / SEGMENTED ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.mode-tab,.op-btn,.g-tab){
+  min-height:42px;border:0!important;border-radius:999px!important;
+  background:transparent!important;color:var(--bt-dim)!important;-webkit-text-fill-color:var(--bt-dim);
+  font:600 13px/1.2 var(--bt-font)!important;letter-spacing:.3px!important;text-transform:none!important;
+  box-shadow:none!important;text-shadow:none!important;cursor:pointer;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.mode-tab,.op-btn,.g-tab):hover{color:var(--bt-ink)!important;-webkit-text-fill-color:var(--bt-ink);background:rgba(127,140,170,.14)!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.mode-tab,.op-btn,.g-tab):is(.on,[aria-selected="true"]){
+  background:var(--bt-p)!important;color:var(--bt-p-ink)!important;-webkit-text-fill-color:var(--bt-p-ink);
+  box-shadow:0 8px 18px -10px rgba(255,107,53,.9),inset 0 1px 0 rgba(255,255,255,.5)!important;
+  text-shadow:none!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.mode-tab,.op-btn,.g-tab):active{transform:scale(.97)}
+
+/* ---------- 6) OPTION CARDS (bot mode) ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m{
+  border:1px solid var(--bt-bd)!important;border-radius:14px!important;
+  background:var(--bt-surf)!important;color:var(--bt-ink)!important;box-shadow:var(--bt-sh)!important;cursor:pointer;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m:hover{background:var(--bt-surf-h)!important;border-color:var(--bt-bd-h)!important;transform:translateY(-1px)}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m:active{transform:scale(.97)}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m[aria-checked="true"]{
+  border-color:#ff8a4c!important;
+  background:linear-gradient(180deg,rgba(255,138,76,.26),rgba(255,138,76,.08))!important;
+  box-shadow:0 0 0 3px rgba(255,138,76,.22),0 10px 20px -12px rgba(255,107,53,.8)!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m[aria-checked="true"] i{background:var(--bt-p)!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m[aria-checked="true"]::after{color:#ff8a4c!important}
+
+/* ---------- 7) LINK button ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .pf-lnk{
+  background:none!important;border:0!important;box-shadow:none!important;padding:2px 0!important;
+  color:#ff9547!important;-webkit-text-fill-color:#ff9547;font:600 inherit var(--bt-font);
+  text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;cursor:pointer;
+}
+html[data-theme="light"]:not(#z):not(#zz):not(#zzz) body .pf-lnk{color:#c9490f!important;-webkit-text-fill-color:#c9490f}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .pf-lnk:hover{filter:brightness(1.15);text-decoration-thickness:2px}
+
+/* ---------- 8) music player (sirf touch feedback, shape same rahegi) ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .mp-b{cursor:pointer}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .mp-b:active{transform:scale(.9)}
+
+/* ---------- mobile ---------- */
+@media(max-width:400px){
+  html[data-theme]:not(#z):not(#zz):not(#zzz) body .btn{font-size:15px!important;padding:0 16px!important}
+  html[data-theme]:not(#z):not(#zz):not(#zzz) body .pill{font-size:12.5px!important;padding:0 10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme]:not(#z):not(#zz):not(#zzz) body *{transition-duration:.01s!important}
+}
+
+/* ---------- soft rounded text (sharp fonts ki jagah) ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body *:not(svg):not(svg *):not(.hx):not(.hx *){font-family:var(--rf-body)!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(h1,h2,h3,b,strong,button,summary,.btn,.pill,.copy,.tag,.hx-tag,.hx-h,.big,.slogan,.brand-mini b,.tile,.chip b,.ld-name,.ld-pct,.footer b,.st,.tab,.op-btn,.mode-tab,.g-tab):not(.hx *){font-family:var(--bt-font)!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(h1,h2,h3,.big,.slogan,.tag,.hx-tag,.hx-h,.footer b,.ld-name,.brand-mini b):not(.hx *){letter-spacing:.6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.tile,#number,.chip b,.ld-pct,.timer-top):not(.hx *){font-variant-numeric:tabular-nums}
+
+/* ---------- extra smooth text ---------- */
+/* 1) koi bhi text-shadow / outline / filter nahi: kinare saaf rahenge */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body *:not(svg):not(svg *):not(.hx):not(.hx *){
+  text-shadow:none!important;-webkit-text-stroke:0!important;font-synthesis:none;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.rizo,.rizo b,.brand-mini b,.ld-name,.hx-h,.hx-h span,.big,.tag,.hx-tag,.chip b,.footer b,.hub-t b,.cm-head h2,.logo-text h1,.slogan):not(.hx *){
+  filter:none!important;transform:none;
+}
+/* 2) gradient-clip wale text ko solid rang: yehi jagged dikhta tha */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.rizo,.brand-mini b,.ld-name,.hx-h,.hx-h span,.big,.tag,.hx-tag,.chip b,.footer b,.hub-t b,.cm-head h2,.logo-text h1,.slogan):not(.hx *){
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:currentColor!important;color:var(--bt-ink)!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.rizo b,.hx-h .hw,.hub-t i):not(.hx *){
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:#ff8a4c!important;color:#ff8a4c!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.slogan,.tag,.hx-tag,.timer-top,.srv-note,small):not(.hx *){color:var(--bt-dim)!important;-webkit-text-fill-color:currentColor!important}
+/* 3) uppercase + chaudi spacing hata di: naram padhne mein */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.tag,.hx-tag,.slogan,.big,.footer b,.howto h2,.about h2,.num-top b,.brand-mini b,.hub-t,.hub-t b,.hub-t i,.ld-name,.cm-head h2,.srv b):not(.hx *){
+  text-transform:none!important;letter-spacing:.2px!important;
+}
+/* 4) halke weights aur aaram wali line-height */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(h1,h2,h3,.big,.hx-h,.ld-name,.rizo,.footer b,.brand-mini b):not(.hx *){font-weight:600!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(p,li,small,.num-top small,.about p,.howto li,.faq li,.waiting,.srv-note):not(.hx *){line-height:1.65!important;font-weight:500}
+html[data-theme]:not(#z):not(#zz):not(#zz) body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* ---------- BUTTON TEXT: ek jaisa, smooth ---------- */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go,.bs-save,.copy,.up-btn,#bsAll,#bsNone,.modal-card button,.pill,.ld-btn,#pwaBtn,.mode-tab,.op-btn,.g-tab,.bs-m,.pf-out) :is(span,b,i,small,em):not(.hx *){
+  font-family:var(--bt-font)!important;font-weight:inherit!important;font-size:inherit;
+  letter-spacing:inherit!important;text-transform:none!important;line-height:inherit;
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important;filter:none!important;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.g-go,.bs-save,.copy,.up-btn,#bsAll,#bsNone,.modal-card button,.pill,.ld-btn,#pwaBtn,.mode-tab,.op-btn,.g-tab,.pf-out):not(.hx *){
+  font-family:var(--bt-font)!important;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:geometricPrecision;font-kerning:normal;text-align:center;
+}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.btn,.bs-save,.g-go:not(.pf-ghost):not(.pf-out)):not(.hx *){font-weight:600!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m b:not(.hx *){font-weight:600!important;font-size:13.5px}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .bs-m small:not(.hx *){font-weight:500!important;font-size:11px;color:var(--bt-dim)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.mode-tab,.op-btn,.g-tab):is(.on,[aria-selected="true"]):not(.hx *){color:#fff!important;-webkit-text-fill-color:#fff}
+
+/* ---------- Follow & Connect: 4 upar + 4 neeche (compact) ---------- */
+html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;align-items:stretch}
+html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-card{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+  gap:6px!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important;
+  padding:10px 3px 9px!important;text-align:center!important;border-radius:16px!important;clip-path:none!important;overflow:hidden;
+}
+html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-ic{flex:0 0 auto!important;width:38px!important;height:38px!important;margin:0!important;display:grid!important;place-items:center;border-radius:50%!important}
+html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-ic svg{width:20px!important;height:20px!important}
+html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-tx{display:block!important;width:100%!important;min-width:0!important;text-align:center!important}
+html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-tx b{
+  display:block!important;font:600 10px/1.2 'Fredoka','Nunito',system-ui,sans-serif!important;
+  letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none;text-align:center!important;
+}
+html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-card .sb-go{display:none!important}
+@media(min-width:420px){
+  html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-grid{gap:10px!important}
+  html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-card{padding:12px 4px 10px!important}
+  html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-ic{width:42px!important;height:42px!important}
+  html[data-theme]:not(#sx0):not(#sx1):not(#sx2):not(#sx3):not(#sx4):not(#sx5):not(#sx6):not(#sx7):not(#sx8):not(#sx9):not(#sx10):not(#sx11) body .sx-tx b{font-size:11.5px!important}
+}
+
+/* ==================== SPEED / NO-LAG ==================== */
+/* glass blur sab jagah band (boot screen aur modal ke siwa): scroll smooth hoga */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body *:not(#boot):not(.modal){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* bhaari glow wale filters halke */
+html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.avatar,.av-glow,.mini-av){filter:none!important}
+html[data-theme]:not(#z):not(#zz):not(#zzz) body .res,html[data-theme]:not(#z):not(#zz):not(#zzz) body .howto,html[data-theme]:not(#z):not(#zz):not(#zzz) body .faq,html[data-theme]:not(#z):not(#zz):not(#zzz) body .about,html[data-theme]:not(#z):not(#zz):not(#zzz) body .dev,html[data-theme]:not(#z):not(#zz):not(#zzz) body .social{content-visibility:auto;contain-intrinsic-size:auto 260px}
+/* tab chhupa ho ya page background mein ho to animation ruk jaye */
+@media (max-width:760px){
+  html[data-theme]:not(#z):not(#zz):not(#zzz) body :is(.progress:before,.progress:after,.mini-av,.mini-av>span){animation:none!important}
+}

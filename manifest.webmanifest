@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "RIZO X MUBASHIR MD Pairing Portal",
+  "short_name": "RIZO X MUBASHIR MD",
+  "description": "RIZO-MD WhatsApp Bot: server chunein aur pair code se apna WhatsApp connect karein.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#183054",
+  "theme_color": "#183054",
+  "lang": "en",
+  "categories": [
+    "utilities",
+    "social"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Admin Panel",
+      "short_name": "Admin",
+      "url": "/admin"
+    }
+  ]
+}

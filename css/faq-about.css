@@ -1,0 +1,15 @@
+/* "What is RIZO-MD?" — upar wali FAQ pill jaisa: + dabao to neeche khulta hai (sabse last load hota hai) */
+html[data-theme]:not(#a):not(#b):not(#c) body .faq-about .fa-body{padding:12px 2px 6px;text-align:center;animation:faIn .28s ease both}
+@keyframes faIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html[data-theme]:not(#a):not(#b):not(#c) body .faq-about summary{text-align:left}
+html[data-theme]:not(#a):not(#b):not(#c) body .faq-about .fa-body p{margin:0 0 12px!important;font-size:15px!important;font-weight:600!important;line-height:2!important;letter-spacing:.2px;color:#e6f1ff!important;-webkit-text-fill-color:#e6f1ff!important}
+html[data-theme]:not(#a):not(#b):not(#c) body .faq-about .fa-body .hl{display:inline;font-weight:800!important;padding:2px 8px;border-radius:7px;white-space:normal;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:linear-gradient(180deg,rgba(127,214,255,.22),rgba(122,139,255,.28))!important;border:1px solid rgba(160,225,255,.38);-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none!important}
+html[data-theme]:not(#a):not(#b):not(#c) body .faq-about .fa-body .hl2{background:linear-gradient(180deg,rgba(255,138,216,.30),rgba(138,123,255,.32))!important;border-color:rgba(255,160,225,.5)}
+html[data-theme]:not(#a):not(#b):not(#c) body .faq-about .fa-body em{font-style:normal;font-weight:800;color:#fff!important;-webkit-text-fill-color:#fff!important;padding:2px 9px;border-radius:7px;background:linear-gradient(145deg,#6a8cff,#4cc3ff)!important}
+html[data-theme]:not(#a):not(#b):not(#c) body .faq-about .ab-steps{margin:14px 0 0!important;padding-top:14px;border-top:1px dashed rgba(127,214,255,.35)}
+.faq-about .ab-dot{display:inline-block;width:7px;height:7px;margin:0 6px 2px;border-radius:50%;background:linear-gradient(145deg,#7fd6ff,#ff8ad8);box-shadow:0 0 10px #7fd6ff}
+html[data-theme=light]:not(#a):not(#b):not(#c) body .faq-about .fa-body p{color:#16294a!important;-webkit-text-fill-color:#16294a!important}
+html[data-theme=light]:not(#a):not(#b):not(#c) body .faq-about .fa-body .hl{color:#10264d!important;-webkit-text-fill-color:#10264d!important;background:linear-gradient(180deg,#e3f3ff,#dfe5ff)!important;border-color:rgba(70,110,210,.35)}
+html[data-theme=light]:not(#a):not(#b):not(#c) body .faq-about .fa-body .hl2{background:linear-gradient(180deg,#ffe3f4,#e6dcff)!important}
+html[data-theme=light]:not(#a):not(#b):not(#c) body .faq-about .ab-steps{border-top-color:rgba(60,100,200,.35)}

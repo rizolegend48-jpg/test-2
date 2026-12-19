@@ -1,0 +1,26 @@
+/* Bot Developer: 4 lines wali shayari — bold + beautiful */
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote{padding:28px 10px 20px!important;border:1.5px solid transparent!important;border-radius:22px!important;
+  background:linear-gradient(160deg,#1b1745,#0e1d42) padding-box,linear-gradient(135deg,#7fd6ff,#a78bfa,#ff8ad8) border-box!important;
+  box-shadow:0 18px 38px -20px rgba(138,123,255,.75),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-theme=light]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote{background:linear-gradient(160deg,#fbf9ff,#eaf4ff) padding-box,linear-gradient(135deg,#0ea5e9,#7c6cf6,#ec4899) border-box!important;box-shadow:0 14px 30px -20px rgba(124,108,246,.5)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote p{margin:8px 0 0!important;font-family:'Exo 2','Sora',sans-serif!important;color:#f3f7ff!important;text-shadow:0 1px 8px rgba(0,0,30,.45)!important}
+html[data-theme=light]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote p{color:#14264a!important;text-shadow:none!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql{position:relative;margin:0!important;padding:8px 0!important;font-weight:800!important;letter-spacing:.2px!important;line-height:1.35;font-size:min(16px,calc((100cqw - 22px) / 27))!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql+.ql:before{content:"";position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.7),transparent)}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql:last-child{font-weight:900!important;padding-top:11px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql:last-child:before{left:8%!important;right:8%!important;height:2px!important;background:linear-gradient(90deg,transparent,#7fd6ff,#a78bfa,#ff8ad8,transparent)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote p .hl{font-weight:900!important;padding:2px 6px!important;border-radius:7px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-qm{font-size:64px!important;top:-8px!important;filter:drop-shadow(0 4px 10px rgba(167,139,250,.5))}
+
+/* lines barabar: har line poori chaudai tak failti hai (justify), sab extra bold */
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql{font-weight:900!important;font-size:min(16px,calc((100cqw - 26px) / 29))!important;padding-left:8px!important;padding-right:8px!important;text-align:justify!important;text-align-last:justify!important;-moz-text-align-last:justify;word-spacing:normal}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql:last-child{font-weight:900!important}
+
+/* poetry: pakki bold — sab lafz (highlight ke ilawa bhi) extra heavy */
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote p,html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql,html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql *{font-weight:900!important;-webkit-text-stroke:.5px currentColor;paint-order:stroke fill}
+
+/* poetry: sirf 4 lines (har line ek row), font JS se itna bara ki line poori fit ho */
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql{white-space:nowrap!important;font-weight:900!important;line-height:1.5!important;padding:8px 4px!important;letter-spacing:0!important;text-align:justify!important;text-align-last:justify!important;-moz-text-align-last:justify;-webkit-text-stroke:.6px currentColor!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql .hl{font-size:inherit!important;padding:1px 4px!important;-webkit-text-stroke:.6px currentColor}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote{margin-left:-12px!important;margin-right:-12px!important;padding-left:2px!important;padding-right:2px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) body .dv-quote .ql .hl{padding:1px 3px!important}

@@ -1,0 +1,22 @@
+/* My Messages tab styles (js/admin-mymsg.js). */
+#t-mymsg .lv-chat{height:460px;overflow-y:auto;border-radius:14px;padding:14px;background:linear-gradient(#0b1626,#0a1220);display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#t-mymsg .lv-row{display:flex;justify-content:flex-end}
+#t-mymsg .lv-b{max-width:80%;background:#005c4b;color:#e9f5ef;padding:8px 12px;border-radius:12px 12px 2px 12px;box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:pre-wrap;word-break:break-word}
+#t-mymsg .lv-meta{font-size:11px;opacity:.8;margin-top:4px;text-align:right}
+#t-mymsg .lv-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#t-mymsg .lv-dot{width:9px;height:9px;border-radius:50%;background:#64748b;display:inline-block}
+#t-mymsg .lv-dot.ok{background:#34d399}
+#t-mymsg .lv-dot.off{background:#f59e0b}
+#t-mymsg .tl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#t-mymsg .mm-del{background:none;border:0;cursor:pointer;font-size:12px;margin-left:6px;opacity:.8;color:inherit}
+#t-mymsg .mm-del:hover{opacity:1}
+#t-mymsg .mm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+#t-mymsg .mm-stat{background:rgba(148,163,184,.08);border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:4px}
+#t-mymsg .mm-stat b{font-size:22px}
+#t-mymsg .mm-days{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#t-mymsg .mm-dayrow{display:grid;grid-template-columns:56px 1fr 36px;gap:8px;align-items:center;font-size:12px}
+#t-mymsg .mm-bar{height:8px;border-radius:4px;background:rgba(148,163,184,.18);overflow:hidden}
+#t-mymsg .mm-bar i{display:block;height:100%;background:#34d399;border-radius:4px}
+#t-mymsg .mm-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+#t-mymsg .mm-filters label{display:block;margin-top:0}
+@media (max-width:560px){#t-mymsg .mm-stats{grid-template-columns:1fr}}

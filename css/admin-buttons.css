@@ -1,0 +1,194 @@
+/* RIZO-MD Admin | clean buttons (admin.css ke baad load hota hai) */
+
+:root{
+  --ab-ease:cubic-bezier(.2,.8,.2,1);
+  --ab-p:linear-gradient(180deg,#6aa6f0 0%,#3d72bd 60%,#2c5596 100%);
+  --ab-p-sh:0 10px 22px -10px rgba(61,114,189,.9),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(10,30,70,.28);
+  --ab-p-sh-h:0 14px 28px -10px rgba(61,114,189,1),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(10,30,70,.28);
+  --ab-ring:rgba(106,166,240,.65);
+  --ab-red:linear-gradient(180deg,#ff8d9b 0%,#e0435a 60%,#b92a40 100%);
+  --ab-red-sh:0 10px 22px -10px rgba(224,67,90,.9),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(90,10,25,.3);
+  --ab-glass:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  --ab-glass-h:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
+  --ab-bd:rgba(255,255,255,.16);
+  --ab-bd-h:rgba(255,255,255,.36);
+  --ab-sh:0 6px 16px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);
+}
+html[data-theme="light"]{
+  --ab-glass:linear-gradient(180deg,#ffffff,#eef3fa);
+  --ab-glass-h:linear-gradient(180deg,#ffffff,#e3ebf7);
+  --ab-bd:rgba(30,55,95,.18);
+  --ab-bd-h:rgba(30,55,95,.42);
+  --ab-sh:0 6px 14px -10px rgba(40,60,100,.55),inset 0 1px 0 #fff;
+}
+
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.tool,.tab,.lg-eye{transition:transform .18s var(--ab-ease),box-shadow .22s,background .22s,border-color .22s,filter .2s,color .2s}
+.btn:focus-visible,.tool:focus-visible,.tab:focus-visible,.lg-eye:focus-visible{outline:2px solid var(--ab-ring);outline-offset:3px}
+
+/* Primary */
+.btn{
+  min-height:48px;padding:0 22px;border:0;border-radius:14px;
+  background:var(--ab-p);color:#fff;
+  font:600 14.5px/1.2 'Fredoka','Nunito',system-ui,sans-serif;letter-spacing:.1px;
+  text-shadow:none;box-shadow:var(--ab-p-sh);
+}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:var(--ab-p-sh-h)}
+.btn:active{transform:translateY(1px) scale(.985);filter:brightness(.97);box-shadow:inset 0 2px 5px rgba(10,30,70,.4)}
+.btn:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.6);transform:none}
+
+/* Ghost / secondary */
+.btn.g{
+  background:var(--ab-glass);color:var(--ink);border:1px solid var(--ab-bd);
+  text-shadow:none;box-shadow:var(--ab-sh);
+}
+.btn.g:hover{background:var(--ab-glass-h);border-color:var(--ab-bd-h);filter:none}
+.btn.g:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.25)}
+
+/* Danger */
+.btn.d{background:var(--ab-red);color:#fff;box-shadow:var(--ab-red-sh)}
+.btn.d:hover{filter:brightness(1.07)}
+
+/* Small (add / remove row) */
+.btn.sm{min-height:38px;padding:0 14px;border-radius:12px;font-size:13px}
+
+/* Login button */
+.lg-btn{min-height:54px;font-size:15px;letter-spacing:.2px;text-transform:none;border-radius:14px}
+.lg-btn:after{display:none}
+
+/* Icon buttons */
+.tool{
+  background:var(--ab-glass);border:1px solid var(--ab-bd);color:var(--ink);box-shadow:var(--ab-sh);
+}
+.tool:hover{background:var(--ab-glass-h);border-color:var(--ab-bd-h);transform:translateY(-1px)}
+.tool:active{transform:scale(.92)}
+.lg-eye{opacity:.8}
+.lg-eye:hover{opacity:1;background:rgba(127,140,170,.18)}
+
+/* Tabs */
+.tab{min-height:42px;border:1px solid var(--ab-bd);background:var(--ab-glass);box-shadow:none;font-weight:600}
+.tab:hover{border-color:var(--ab-bd-h);color:var(--ink)}
+.tab:active{transform:scale(.97)}
+.tab.on{border-color:rgba(106,166,240,.7);background:linear-gradient(180deg,rgba(106,166,240,.28),rgba(61,114,189,.12));box-shadow:0 8px 18px -12px rgba(61,114,189,.9)}
+
+@media(prefers-reduced-motion:reduce){.btn,.tool,.tab,.lg-eye{transition-duration:.01s}}
+
+/* Login card ke kate hue kone round */
+.lg-card{clip-path:none!important;border-radius:26px}
+.lg-in{clip-path:none!important;border-radius:24px}
+
+/* soft rounded text */
+body,body *:not(svg):not(svg *){font-family:'Nunito','Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif!important}
+button,.btn,.tab,h1,h2,h3,b,.lg-h{font-family:'Fredoka','Nunito',system-ui,sans-serif!important}
+h1,h2,h3,.lg-h,.lg-tag{letter-spacing:.4px!important;text-shadow:none}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* extra smooth text */
+body *:not(svg):not(svg *):not(.btn):not(.tab i){text-shadow:none!important;-webkit-text-stroke:0}
+h1,h2,h3,.lg-h,.lg-h span,.lg-tag,b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;filter:none!important}
+.lg-h span{color:#6aa6f0!important}
+.lg-tag,.lg-sub{text-transform:none!important;letter-spacing:.2px!important}
+h1,h2,h3,.lg-h{font-weight:600!important}
+p,li,.lg-sub{line-height:1.65}
+
+/* button text: ek jaisa font aur smooth */
+.btn,.btn *,.tab,.tab *:not(i),.tool{font-family:'Fredoka','Nunito',system-ui,sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.btn,.btn *{font-weight:600;letter-spacing:.2px;text-transform:none!important;text-shadow:none!important;-webkit-text-fill-color:currentColor}
+.btn.g,.btn.g *{color:var(--ink)}
+
+/* ==================== ADMIN PANEL: beautiful polish ==================== */
+html body{background:radial-gradient(60% 38% at 15% 0%,rgba(106,166,240,.38),transparent 70%),radial-gradient(50% 32% at 100% 12%,rgba(168,130,255,.22),transparent 70%),linear-gradient(180deg,#183054 0%,#142848 60%,#10223e 100%) fixed}
+html[data-theme="light"] body{background:radial-gradient(60% 38% at 15% 0%,#fff,transparent 70%),radial-gradient(50% 32% at 100% 12%,rgba(168,130,255,.16),transparent 70%),linear-gradient(180deg,#d6e3f6,#c3d4ee) fixed}
+
+/* header */
+html body .top{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:20;border-radius:20px;padding:10px 12px;border:1px solid var(--ab-bd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html body .brand img{width:44px;height:44px;border-radius:14px;object-fit:cover;box-shadow:0 0 0 2px rgba(106,166,240,.7),0 6px 14px -6px #000}
+html body .brand b{font-size:16px;letter-spacing:.3px}
+html body .brand small{display:inline-flex;align-items:center;gap:6px;color:var(--dim);font-size:12px}
+html body .brand small:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,227,155,.2)}
+
+/* tabs */
+html body .tabs{position:sticky;top:calc(max(8px,env(safe-area-inset-top)) + 70px);z-index:15;padding:6px 2px 10px;margin-bottom:4px}
+html body .tab{white-space:nowrap}
+
+/* cards */
+html body .card{border:1px solid var(--ab-bd);border-radius:22px;padding:18px 16px;margin-bottom:14px;position:relative;overflow:hidden}
+html body .card:before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#6aa6f0,#a78bff,#22d3ee);opacity:.85}
+html body .card h2{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
+html body .mu{color:var(--dim);font-size:13px;line-height:1.6}
+
+/* stats */
+html body .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+html body .chip{position:relative;overflow:hidden;border:1px solid var(--ab-bd);border-radius:18px;padding:14px 12px;text-align:left}
+html body .chip:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#6aa6f0,#a78bff)}
+html body .chip:nth-child(2n):before{background:linear-gradient(180deg,#2fe39b,#22d3ee)}
+html body .chip:nth-child(3n):before{background:linear-gradient(180deg,#ffb15c,#ff7a3d)}
+html body .chip b{display:block;font-size:22px;font-weight:600;line-height:1.15}
+html body .chip span{display:block;margin-top:3px;font-size:12px;color:var(--dim)}
+
+/* forms */
+html body label{display:block;margin:14px 0 6px;font-size:12.5px;font-weight:600;color:var(--dim);letter-spacing:.2px}
+html body :is(input[type=text],input[type=password],input[type=number],select,textarea){min-height:46px;padding:11px 14px;border-radius:14px;border:1px solid var(--ab-bd);font-size:14px;transition:border-color .2s,box-shadow .2s}
+html body :is(input[type=text],input[type=password],input[type=number],select,textarea):focus{border-color:#6aa6f0;box-shadow:0 0 0 4px rgba(106,166,240,.25);outline:0}
+html body .row{gap:8px;margin-bottom:8px;align-items:center}
+html body .sw{padding:12px 2px;border-bottom:1px solid var(--ab-bd);gap:12px}
+html body .sw:last-child{border-bottom:0}
+html body .sw>span:first-child{font-size:14px;font-weight:600}
+
+/* toggle */
+html body .tg span{transition:background .25s,box-shadow .25s}
+html body .tg span:after{transition:transform .25s var(--ab-ease)}
+html body .tg input:checked+span{background:linear-gradient(180deg,#43e8a8,#1fbf80)!important;box-shadow:0 0 0 3px rgba(47,227,155,.2)}
+
+/* table + logs */
+html body .scroll{border-radius:14px;border:1px solid var(--ab-bd);overflow:auto}
+html body table{width:100%;border-collapse:collapse}
+html body th{font-size:11.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);background:rgba(127,160,215,.14);padding:10px 12px}
+html body td{padding:11px 12px;font-size:13.5px;border-top:1px solid var(--ab-bd)}
+html body tbody tr:nth-child(even){background:rgba(127,160,215,.06)}
+html body pre{border-radius:14px;border:1px solid var(--ab-bd);padding:12px 14px;max-height:260px;overflow:auto;font-size:12px;line-height:1.7}
+html body .log{padding:3px 0;border-bottom:1px dashed var(--ab-bd)}
+html body .dot{box-shadow:0 0 0 3px rgba(47,227,155,.2)}
+html body .prev{border-radius:14px;border:1px dashed var(--ab-bd-h);padding:12px;margin-top:10px}
+
+/* save bar: floating glass */
+html body .bar{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:25;display:flex;gap:8px;padding:10px;margin-top:12px;border-radius:20px;border:1px solid var(--ab-bd);background:rgba(20,40,72,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 34px -16px #000}
+html[data-theme="light"] body .bar{background:rgba(255,255,255,.8)}
+html body .bar .btn{min-height:46px}
+
+/* toast + error */
+html body #toast{border-radius:14px;padding:12px 18px;font-weight:600;box-shadow:0 14px 30px -12px #000}
+html body #err{font-size:13px;font-weight:600}
+
+/* login */
+html body .lg-card{box-shadow:0 30px 60px -24px #000}
+html body .lg-field{border-radius:16px}
+html body .lg-foot{font-size:12.5px}
+
+@media(min-width:560px){html body .stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ==================== SPEED / NO-LAG ==================== */
+/* blur aur fixed background hataye: phone par yehi sab se zyada lag karte hain */
+html body{background:linear-gradient(180deg,#183054 0%,#142848 60%,#10223e 100%)!important;background-attachment:scroll!important}
+html[data-theme="light"] body{background:linear-gradient(180deg,#d6e3f6,#c3d4ee)!important;background-attachment:scroll!important}
+html body .top,html body .bar,html body .tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .top{background:#27487a!important}
+html[data-theme="light"] body .top{background:#eef3fb!important}
+html body .tabs{background:transparent}
+html body .bar{background:#1b355d!important}
+html[data-theme="light"] body .bar{background:#f4f8fe!important}
+/* halke shadows */
+html body .card,html body .top{box-shadow:0 10px 20px -14px rgba(3,10,28,.7),inset 0 1px 0 rgba(255,255,255,.12)!important}
+/* lambe pages: jo screen par nahi, unhe skip */
+html body .card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+/* login ki lagatar chalne wali animation band */
+.lg-glow,.lg-card,.lg-orb span,.lg-orb .core,.lg-orb .dot,.lg-btn:after{animation:none!important}
+
+/* ==================== BOLD TEXT ==================== */
+html body{font-weight:700}
+html body :is(p,.mu,li,small,td,.log,pre,code,.chip span,.lg-sub,.lg-foot,.lg-foot a,.brand small){font-weight:700!important}
+html body :is(label,th,.sw>span:first-child,.tab,.tab *:not(i),#err,#toast){font-weight:700!important}
+html body :is(h1,h2,h3,b,strong,.brand b,.chip b,.card h2,.lg-h){font-weight:800!important}
+html body :is(input[type=text],input[type=password],input[type=number],select,textarea){font-weight:700!important}
+html body :is(.btn,.btn *,.lg-btn,.lg-btn *){font-weight:700!important}
+html body ::placeholder{font-weight:600;opacity:.65}

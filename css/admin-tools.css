@@ -1,0 +1,9 @@
+/* Tools tab styles (js/admin-tools.js). Existing admin classes reused; sirf naye elements yahan. */
+#t-tools .tl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#t-tools .tl-row select{width:auto}
+#t-tools .tl-ev{max-height:260px;overflow:auto;margin-top:12px}
+#t-tools .tl-warn{color:#f59e0b}
+#t-tools .tl-cv{display:block;width:100%;height:160px;border-radius:12px}
+#t-tools .tl-pre{max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12px;margin-top:10px}
+#t-tools .tl-file{cursor:pointer;margin:0}
+#saveBtn.dirty{box-shadow:0 0 0 2px #f59e0b}

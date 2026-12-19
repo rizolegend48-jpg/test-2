@@ -1,0 +1,13 @@
+/* Live tab styles (js/admin-live.js). WhatsApp jaisi chat bubbles. */
+#t-live .lv-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#t-live .lv-dot{width:9px;height:9px;border-radius:50%;background:#64748b;display:inline-block}
+#t-live .lv-dot.ok{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+#t-live .lv-dot.err{background:#f87171}
+#t-live .lv-chat{height:420px;overflow-y:auto;border-radius:14px;padding:14px;background:linear-gradient(#0b1626,#0a1220);display:flex;flex-direction:column;gap:8px}
+#t-live .lv-row{display:flex}
+#t-live .lv-row.lv-me{justify-content:flex-end}
+#t-live .lv-row.lv-sys{justify-content:center}
+#t-live .lv-b{max-width:78%;background:#005c4b;color:#e9f5ef;padding:8px 12px;border-radius:12px 12px 2px 12px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+#t-live .lv-cmd{font-weight:600;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
+#t-live .lv-meta{font-size:11px;opacity:.75;margin-top:3px;text-align:right}
+#t-live .lv-sys .lv-b{background:rgba(148,163,184,.18);color:#cbd5e1;border-radius:10px;font-size:12px;max-width:90%}

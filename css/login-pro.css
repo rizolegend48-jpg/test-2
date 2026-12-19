@@ -1,0 +1,70 @@
+/* RIZO-MD — Login / Create Account card v2 (site theme: steel navy + molten orange). Dark + light. */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox{
+  --lg-ink:#eef3fa;--lg-mu:#9fb2c8;--lg-fld:rgba(255,255,255,.055);--lg-fld-h:rgba(255,255,255,.09);--lg-fbd:rgba(143,169,201,.30);
+  --lg-tabs:rgba(255,255,255,.06);--lg-tabbd:rgba(143,169,201,.22);--lg-or:#ff9547;--lg-orr:rgba(255,149,71,.24);
+  position:relative;isolation:isolate;margin-top:56px;padding:8px 20px 22px;border-radius:30px;color:var(--lg-ink);
+  border:1px solid transparent;
+  background:linear-gradient(160deg,rgba(24,37,64,.88),rgba(9,15,30,.94)) padding-box,
+             linear-gradient(135deg,rgba(232,238,247,.6),rgba(255,107,53,.7) 45%,rgba(77,168,255,.65)) border-box;
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 40px 70px -32px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14) inset}
+/* soft colour glow behind the card */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox::before{content:'';position:absolute;inset:-26px -18px;z-index:-1;border-radius:50px;pointer-events:none;filter:blur(40px);opacity:.5;
+  background:radial-gradient(45% 40% at 18% 10%,rgba(255,107,53,.65),transparent 70%),radial-gradient(42% 40% at 88% 90%,rgba(77,168,255,.6),transparent 70%)}
+/* trust pill */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox::after{content:'🔒  Aapka data safe hai';display:block;width:fit-content;margin:18px auto 0;padding:7px 14px;border-radius:999px;
+  font:600 11.5px/1 var(--bt-font,system-ui,sans-serif);letter-spacing:.3px;color:#7ff0c2;background:rgba(47,227,155,.10);border:1px solid rgba(47,227,155,.28);opacity:1}
+
+/* orb */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .lg-orb{width:80px;height:80px;margin:-48px auto 14px;display:grid;place-items:center;position:relative;border-radius:50%;font-size:0;
+  background:linear-gradient(145deg,#ffb06a 0%,#ff6b35 55%,#d9440f 100%);
+  box-shadow:0 18px 34px -10px rgba(255,107,53,.85),0 0 0 6px rgba(255,255,255,.07),0 0 0 7px rgba(143,169,201,.25),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(120,30,0,.35)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .lg-orb svg{width:38px;height:38px;color:#fff;filter:drop-shadow(0 2px 3px rgba(120,30,0,.45))}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .lg-orb::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(255,149,71,.5);animation:lgRing2 2.8s ease-out infinite}
+@keyframes lgRing2{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.22);opacity:0}}
+
+/* heading */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox h1{margin:0 0 8px;font-size:26px;letter-spacing:.3px;
+  background:linear-gradient(90deg,#fff 0%,#c8d6e8 55%,#ffc56e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox h1::after{content:'';display:block;width:40px;height:3px;margin:9px auto 0;border-radius:3px;background:linear-gradient(90deg,#ff6b35,#ffc56e)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox p{margin:0 0 20px;font-size:13.5px;line-height:1.55;color:var(--lg-mu);opacity:1}
+
+/* tabs */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-tabs{position:relative;display:flex;gap:0;padding:5px;margin-bottom:18px;border-radius:999px;background:var(--lg-tabs);border:1px solid var(--lg-tabbd)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-tabs::before{content:'';position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;
+  background:linear-gradient(180deg,#ff8a4a,#e4501a);box-shadow:0 8px 18px -8px rgba(255,107,53,.9),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .35s cubic-bezier(.4,1.25,.5,1)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-tabs[data-on=in]::before{transform:translateX(100%)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-tab{position:relative;z-index:1;flex:1;min-height:42px;background:transparent!important;box-shadow:none!important;color:var(--lg-mu)!important;-webkit-text-fill-color:var(--lg-mu);transition:color .25s}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-tab.on{background:transparent!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+
+/* inputs */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-in{height:54px;margin-bottom:12px;padding-top:0;padding-bottom:0;border-radius:16px;font-size:14.5px;color:var(--lg-ink);
+  background-color:var(--lg-fld);border:1px solid var(--lg-fbd);transition:border-color .2s,box-shadow .2s,background-color .2s}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-in::placeholder{color:rgba(190,205,230,.5)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-in:hover{border-color:rgba(200,214,232,.5)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-in:focus{outline:0;border-color:var(--lg-or);background-color:var(--lg-fld-h);box-shadow:0 0 0 4px var(--lg-orr),0 12px 24px -16px rgba(255,107,53,.9)}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-eye{right:8px;top:7px;width:40px;height:40px;border-radius:12px;border:0;background:none!important;box-shadow:none!important;opacity:.8;transition:background .2s,opacity .2s}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-eye:hover{opacity:1;background:rgba(255,255,255,.08)!important}
+
+/* button + message (colour comes from the site's main button style) */
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-go{height:54px;margin-top:6px;border-radius:16px;letter-spacing:.4px}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-msg{margin-top:12px;padding:0;border-radius:12px;font-size:13px;font-weight:600}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-msg:not(:empty){padding:10px 12px;background:rgba(255,107,127,.12);border:1px solid rgba(255,107,127,.32);color:#ffb4be}
+html[data-theme]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-msg.ok:not(:empty){background:rgba(47,227,155,.12);border-color:rgba(47,227,155,.34);color:#7ff0c2}
+
+/* ================= LIGHT THEME ================= */
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox{
+  --lg-ink:#14264a;--lg-mu:#5a6f95;--lg-fld:#fff;--lg-fld-h:#fff;--lg-fbd:rgba(20,38,74,.16);--lg-tabs:rgba(20,38,74,.06);--lg-tabbd:rgba(20,38,74,.10);--lg-or:#e8541e;--lg-orr:rgba(232,84,30,.18);
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(224,235,252,.92)) padding-box,
+             linear-gradient(135deg,rgba(95,125,170,.55),rgba(255,107,53,.7) 50%,rgba(47,127,224,.6)) border-box;
+  box-shadow:0 30px 56px -30px rgba(30,60,120,.5),0 1px 0 #fff inset}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox::before{opacity:.3}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox::after{color:#0c8a5b;background:rgba(12,138,91,.08);border-color:rgba(12,138,91,.28)}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox h1{background:linear-gradient(90deg,#14264a 0%,#2f5fb8 60%,#e8541e 100%);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-in::placeholder{color:rgba(20,38,74,.42)}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-in:hover{border-color:rgba(20,38,74,.32)}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-eye:hover{background:rgba(20,38,74,.07)!important}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-msg:not(:empty){color:#b3243b}
+html[data-theme=light]:not(#z):not(#zz):not(#zzz):not(#zzzz) body #loginBox .g-msg.ok:not(:empty){color:#0c8a5b}
+
+@media (prefers-reduced-motion:reduce){html body #loginBox .lg-orb::after{animation:none;opacity:0}}

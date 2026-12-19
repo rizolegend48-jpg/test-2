@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183054">
+<meta name="robots" content="noindex, nofollow">
+<title>RIZO- X MUBASHIR MD – Admin Panel</title>
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="/css/admin-buttons.css">
+<link rel="stylesheet" href="/css/admin-clean.css">
+<link rel="stylesheet" href="/css/switch-pro.css?v=1">
+<link rel="stylesheet" href="/css/admin-tools.css?v=1">
+<link rel="stylesheet" href="/css/admin-map.css?v=1">
+<link rel="stylesheet" href="/css/admin-live.css?v=1">
+<link rel="stylesheet" href="/css/admin-mymsg.css?v=1">
+</head>
+<body><div class="wrap">
+
+<section id="login" class="lg">
+  <div class="lg-glow" aria-hidden="true"></div>
+  <div class="lg-card"><div class="lg-in">
+    <div class="lg-tag">Secure<i>·</i>Private<i>·</i>Owner only</div>
+    <div class="lg-orb" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="core">🛡️</span><span class="dot"></span></div>
+    <picture><source srcset="/images/logo.webp" type="image/webp"><img class="lg-logo" src="/images/logo.png" alt="RIZO MD" width="1000" height="271"></picture>
+    <h1 class="lg-h">Admin <span>Panel</span></h1>
+    <p class="lg-sub">Bot, channels aur menu ko yahin se control karo</p>
+    <div class="lg-field" id="lgField">
+      <svg class="lg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="tok" type="password" placeholder="Panel token" autocomplete="current-password" aria-label="Panel token">
+      <button type="button" class="lg-eye" id="eyeBtn" aria-label="Show / hide token">👁</button>
+    </div>
+    <button class="btn lg-btn" id="loginBtn" type="button"><span class="lbl">Login</span><span class="lg-spin" aria-hidden="true"></span></button>
+    <button class="btn g sm" id="demoBtn" type="button" style="width:100%;margin-top:10px">👀 Demo dekho · token: demo</button>
+    <div id="err" role="alert"></div>
+    <div class="lg-foot"><span>🔒 Sirf owner ke liye · token ke bina access nahi</span><a href="/">← Pairing site</a></div>
+  </div></div>
+</section>
+
+<div id="app" class="hide">
+  <header class="top">
+    <div class="brand"><img src="https://i.postimg.cc/65n8yzcp/rizo-md.jpg" alt=""><div><b>RIZO X MUBASHIR</b><small>Admin Panel</small></div></div>
+    <div class="tools"><select id="srv" class="hide" aria-label="Server" style="width:auto;padding:9px 12px"></select><button class="tool" id="themeBtn" type="button" aria-label="Theme">🌙</button><button class="tool" id="outBtn" type="button" aria-label="Logout">⏻</button></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+
+  <section id="t-dash">
+    <div class="stats" id="cards"></div>
+    <div class="card"><h2>Sessions</h2><div class="scroll"><table><thead><tr><th>Number</th><th>Status</th><th>Uptime</th></tr></thead><tbody id="sess"></tbody></table></div></div>
+    <div class="card"><h2>Logs</h2><pre id="logs">-</pre></div>
+    <p class="mu" id="upd"></p>
+  </section>
+
+  <section id="t-chan" class="hide">
+    <div class="card"><h2>🔗 System auto-follow</h2>
+      <p class="mu">Bot connect hote hi in newsletter IDs ko follow karta hai (lib/system.js).</p>
+      <div class="sw"><span>System auto-follow ON</span><label class="tg"><input type="checkbox" id="c_sys"><span></span></label></div>
+      <label>Newsletter IDs</label><div id="own"></div><button class="btn g sm" data-add="own">＋ ID add karo</button></div>
+    <div class="card"><h2>➕ Config auto-follow</h2>
+      <div class="sw"><span>Auto-follow ON</span><label class="tg"><input type="checkbox" id="c_af"><span></span></label></div>
+      <label>Extra newsletter IDs</label><div id="followIds"></div><button class="btn g sm" data-add="followIds">＋ ID add karo</button>
+      <label>Force channel link 1</label><input type="text" id="c_f1" placeholder="https://whatsapp.com/channel/...">
+      <label>Force channel link 2</label><input type="text" id="c_f2" placeholder="https://whatsapp.com/channel/..."></div>
+    <div class="card"><h2>🔁 Auto-react channels</h2>
+      <p class="mu">In channels par nayi post aate hi saare connected sessions khud react karte hain.</p>
+      <div class="sw"><span>Auto-react ON</span><label class="tg"><input type="checkbox" id="ar_on"><span></span></label></div>
+      <label>Newsletter IDs</label><div id="arIds"></div><button class="btn g sm" data-add="arIds">＋ ID add karo</button>
+      <label>Reaction emojis (space se alag)</label><input type="text" id="ar_emo" placeholder="❤️ 🔥 😍 👑"></div>
+    <div class="card"><h2>📣 Menu update channel</h2><input type="text" id="c_upd"><p class="mu" style="margin-top:8px">Isko badalne ke baad bot restart chahiye.</p></div>
+    <div class="card"><h2>⚡ Abhi follow karao</h2><p class="mu" style="margin-bottom:12px">Saved list ko saare connected sessions se abhi follow karwata hai.</p><button class="btn" id="followBtn" type="button">Follow now</button></div>
+  </section>
+
+  <section id="t-servers" class="hide">
+    <div class="card"><h2>🖥️ Servers</h2><p class="mu">Jo server select karoge, Dashboard / Channels / Bot Settings usi par chalenge.</p><div id="svList"></div></div>
+    <div class="card"><h2>➕ Naya server add karo</h2>
+      <label>Naam (optional)</label><input type="text" id="ns_name" placeholder="Server 2">
+      <label>Bot URL</label><input type="text" id="ns_url" placeholder="https://mera-bot.up.railway.app" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="mu" style="margin:8px 0 12px">Add karte waqt connection test hota hai (isi panel token se). Is browser mein save hota hai; permanent/sab devices ke liye Vercel mein <code>BOT_URLS</code> mein daalo.</p>
+      <button class="btn" id="svAdd" type="button">Test karke add karo</button></div>
+  </section>
+
+  <section id="t-bot" class="hide"><div id="botForm"></div></section>
+
+  <section id="t-menu" class="hide">
+    <div class="card"><h2>📋 Menu design</h2><p class="mu">Placeholders: {BOT} {OWNER} {PREFIX} {UPTIME} {COUNT} {MODE} {VERSION} {CAT} {CMD} {TITLE}</p><div id="menuForm"></div></div>
+    <div class="card"><h2>👀 Live preview</h2><div class="prev" id="prev"></div></div>
+  </section>
+
+  <section id="t-frame" class="hide">
+    <div class="card"><h2>🖼️ Command reply frame</h2><div id="frameForm"></div><div class="prev" id="fprev"></div></div>
+    <div class="card"><h2>✅ CONNECTED message</h2><p class="mu">Ek line = ek line. Placeholders: {OWNER} {UPTIME} {PREFIX} {MODE} {COUNT} {VERSION}</p><textarea id="conn" rows="14"></textarea></div>
+  </section>
+
+  <div class="bar hide" id="bar"><button class="btn" id="saveBtn" type="button">💾 Save</button><button class="btn g" id="reloadBtn" type="button">↺ Reload</button><button class="btn d" id="resetBtn" type="button">Reset</button></div>
+</div>
+<div id="toast"></div>
+</div>
+<script src="/js/admin.js"></script>
+<script src="/js/admin-users.js"></script>
+<script src="/js/admin-tools.js?v=1"></script>
+<script src="/js/admin-map.js?v=1"></script>
+<script src="/js/admin-live.js?v=1"></script>
+<script src="/js/admin-account.js?v=1"></script>
+<script src="/js/admin-wa.js?v=1"></script>
+<script src="/js/admin-wa2.js?v=1"></script>
+<script src="/js/admin-wa3.js?v=1"></script>
+<script src="/js/admin-wa4.js?v=1"></script>
+<script src="/js/admin-mymsg.js?v=1"></script>
+</body></html>
+-
